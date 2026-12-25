@@ -50,12 +50,14 @@ import com.example.maipoints.ui.theme.MaiPointsTheme
 @Composable
 fun FirstRegisterScreenPreview() {
     MaiPointsTheme {
-        FirstRegisterScreen()
+        FirstRegisterScreen {  }
     }
 }
 
 @Composable
-fun FirstRegisterScreen() {
+fun FirstRegisterScreen(
+    onNext: (String) -> Unit,
+) {
 
     var checked by remember { mutableStateOf(false) }
 
@@ -218,7 +220,9 @@ fun FirstRegisterScreen() {
         Spacer(Modifier.height(32.dp))
 
         Button(
-            onClick = {},
+            onClick = {
+                onNext(mail.trim())
+            },
             enabled = checked && mail.isNotBlank(),
             modifier = Modifier
                 .fillMaxWidth()
