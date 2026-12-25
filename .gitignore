@@ -13,3 +13,21 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Android Studio
+.idea/
+.kotlin/
+
+# Signing keys
+*.jks
+*.keystore
+keystore.properties
+
+# Secrets
+.env
+secrets.properties
+
+# Build files
+build/
+*.apk
+*.aab
