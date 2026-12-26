@@ -48,12 +48,16 @@ import com.example.maipoints.ui.theme.MaiPointsTheme
 @Composable
 fun LoginScreenPreview() {
     MaiPointsTheme {
-        LoginScreen {}
+        LoginScreen(
+            onLogin = {_, _ -> },
+            onRegister = {}
+        )
     }
 }
 
 @Composable
 fun LoginScreen(
+    onLogin: (String, String) -> Unit,
     onRegister: () -> Unit,
 ) {
 
@@ -199,7 +203,7 @@ fun LoginScreen(
         Spacer(Modifier.height(32.dp))
 
         Button(
-            onClick = {},
+            onClick = { onLogin(mail, password) },
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp)
         ) {

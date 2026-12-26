@@ -19,12 +19,13 @@ sealed class Screens(val route: String) {
 @Composable
 fun NavHost(
     navHostController: NavHostController,
-    startDestination: String
+    startDestination: String,
+    onLogin: (String, String) -> Unit,
 ) {
 
     NavHost(navController = navHostController, startDestination = startDestination) {
         composable(Screens.LoginScreen.route) {
-            LoginScreen {
+            LoginScreen(onLogin = onLogin) {
                 navHostController.navigate(Screens.FirstRegisterScreen.route)
             }
         }
