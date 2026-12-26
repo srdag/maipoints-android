@@ -40,6 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
@@ -50,18 +51,24 @@ import com.example.maipoints.ui.theme.MaiPointsTheme
 @Composable
 fun FirstRegisterScreenPreview() {
     MaiPointsTheme {
-        FirstRegisterScreen {  }
+        FirstRegisterScreen(
+            onNext = {},
+            onLogin = {},
+            onBack = {},
+        )
     }
 }
 
 @Composable
 fun FirstRegisterScreen(
     onNext: (String) -> Unit,
+    onLogin: () -> Unit,
+    onBack: () -> Unit,
 ) {
 
     var checked by remember { mutableStateOf(false) }
 
-    var mail by remember { mutableStateOf("") }
+    var mail by rememberSaveable { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -81,7 +88,7 @@ fun FirstRegisterScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(
-                onClick = {},
+                onClick = onBack,
                 colors = IconButtonDefaults.iconButtonColors(containerColor = Color.Transparent)
             ) {
                 Icon(
@@ -255,7 +262,7 @@ fun FirstRegisterScreen(
                 fontSize = 15.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            TextButton(onClick = {}) {
+            TextButton(onClick = onLogin) {
                 Text(
                     text = "Войти",
                     fontWeight = FontWeight.Bold,

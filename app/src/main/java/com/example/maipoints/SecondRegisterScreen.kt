@@ -24,7 +24,8 @@ import com.example.maipoints.ui.theme.placeholder
 
 @Preview(widthDp = 360, heightDp = 752)
 @Composable
-fun SecondRegisterPreview() {
+fun SecondRegisterPreview(
+) {
     MaiPointsTheme {
         SecondRegisterScreen(email = "student@student.mai.demo")
     }

@@ -48,12 +48,14 @@ import com.example.maipoints.ui.theme.MaiPointsTheme
 @Composable
 fun LoginScreenPreview() {
     MaiPointsTheme {
-        LoginScreen()
+        LoginScreen {}
     }
 }
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(
+    onRegister: () -> Unit,
+) {
 
     var mail by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -211,7 +213,7 @@ fun LoginScreen() {
         Spacer(Modifier.height(12.dp))
 
         TextButton(
-            onClick = {},
+            onClick = onRegister,
             modifier = Modifier.fillMaxWidth().height(48.dp)
         ) {
             Text(

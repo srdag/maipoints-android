@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
             MaiPointsTheme {
                 NavHost(
                     navHostController = navController,
-                    startDestination = Screens.FirstRegisterScreen.route
+                    startDestination = Screens.LoginScreen.route
                 )
             }
         }

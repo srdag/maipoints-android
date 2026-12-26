@@ -24,15 +24,25 @@ fun NavHost(
 
     NavHost(navController = navHostController, startDestination = startDestination) {
         composable(Screens.LoginScreen.route) {
-            LoginScreen()
+            LoginScreen {
+                navHostController.navigate(Screens.FirstRegisterScreen.route)
+            }
         }
 
         composable(Screens.FirstRegisterScreen.route) {
-            FirstRegisterScreen { mail ->
-                navHostController.navigate(
-                    Screens.SecondRegisterScreen.createRoute(mail)
-                )
-            }
+            FirstRegisterScreen(
+                onNext = { mail ->
+                    navHostController.navigate(
+                        Screens.SecondRegisterScreen.createRoute(mail)
+                    )
+                },
+                onLogin = {
+                    navHostController.popBackStack()
+                },
+                onBack = {
+                    navHostController.popBackStack()
+                }
+            )
         }
 
         composable(
