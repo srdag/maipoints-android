@@ -2,6 +2,9 @@ package com.example.maipoints
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -20,14 +23,24 @@ sealed class Screens(val route: String) {
 fun NavHost(
     navHostController: NavHostController,
     startDestination: String,
-    onLogin: (String, String) -> Unit,
 ) {
 
     NavHost(navController = navHostController, startDestination = startDestination) {
+
         composable(Screens.LoginScreen.route) {
-            LoginScreen(onLogin = onLogin) {
-                navHostController.navigate(Screens.FirstRegisterScreen.route)
-            }
+
+            val loginViewModel: LoginViewModel = viewModel()
+            val isLoading by loginViewModel.isLoading.collectAsState()
+
+            LoginScreen(
+                onLogin = { email, password ->
+                    loginViewModel.login(email, password)
+                },
+                isLoading = isLoading,
+                onRegister = {
+                    navHostController.navigate(Screens.FirstRegisterScreen.route)
+                }
+            )
         }
 
         composable(Screens.FirstRegisterScreen.route) {

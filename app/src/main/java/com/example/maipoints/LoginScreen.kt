@@ -41,7 +41,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.maipoints.ui.theme.MaiPointsTheme
+import androidx.compose.runtime.collectAsState
 
 
 @Preview
@@ -50,7 +52,8 @@ fun LoginScreenPreview() {
     MaiPointsTheme {
         LoginScreen(
             onLogin = {_, _ -> },
-            onRegister = {}
+            onRegister = {},
+            isLoading = false
         )
     }
 }
@@ -58,6 +61,7 @@ fun LoginScreenPreview() {
 @Composable
 fun LoginScreen(
     onLogin: (String, String) -> Unit,
+    isLoading: Boolean,
     onRegister: () -> Unit,
 ) {
 
@@ -205,7 +209,8 @@ fun LoginScreen(
         Button(
             onClick = { onLogin(mail, password) },
             modifier = Modifier.fillMaxWidth().height(56.dp),
-            shape = RoundedCornerShape(16.dp)
+            shape = RoundedCornerShape(16.dp),
+            enabled = !isLoading
         ) {
             Text(
                 text = "Войти",
