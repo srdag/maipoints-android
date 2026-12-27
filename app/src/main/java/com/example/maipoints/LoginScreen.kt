@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +54,7 @@ fun LoginScreenPreview() {
         LoginScreen(
             onLogin = {_, _ -> },
             onRegister = {},
-            isLoading = false
+            loginUIState = LoginUIState()
         )
     }
 }
@@ -61,12 +62,13 @@ fun LoginScreenPreview() {
 @Composable
 fun LoginScreen(
     onLogin: (String, String) -> Unit,
-    isLoading: Boolean,
+    loginUIState: LoginUIState,
     onRegister: () -> Unit,
 ) {
 
     var mail by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
 
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -207,16 +209,27 @@ fun LoginScreen(
         Spacer(Modifier.height(32.dp))
 
         Button(
-            onClick = { onLogin(mail, password) },
+            onClick = {
+                onLogin(mail, password)
+            },
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp),
-            enabled = !isLoading
+            enabled = !loginUIState.isLoading
         ) {
-            Text(
-                text = "Войти",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold
-            )
+            if (loginUIState.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(24.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Text(
+                    text = "Войти",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
         }
 
         Spacer(Modifier.height(12.dp))
@@ -232,6 +245,10 @@ fun LoginScreen(
                 color = MaterialTheme.colorScheme.primary
             )
         }
+
+        Text(
+            text = loginUIState.message ?: ""
+        )
 
     }
 }

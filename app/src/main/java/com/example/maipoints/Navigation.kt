@@ -30,13 +30,13 @@ fun NavHost(
         composable(Screens.LoginScreen.route) {
 
             val loginViewModel: LoginViewModel = viewModel()
-            val isLoading by loginViewModel.isLoading.collectAsState()
+            val loginUIState by loginViewModel.loginUIState.collectAsState()
 
             LoginScreen(
                 onLogin = { email, password ->
                     loginViewModel.login(email, password)
                 },
-                isLoading = isLoading,
+                loginUIState = loginUIState,
                 onRegister = {
                     navHostController.navigate(Screens.FirstRegisterScreen.route)
                 }

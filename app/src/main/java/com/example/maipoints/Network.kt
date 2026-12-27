@@ -40,6 +40,13 @@ interface ApiService {
 
 }
 
+sealed interface LoginResult {
+    data class Success(val token: String): LoginResult
+    data class Error(val code: Int): LoginResult
+    data class IOError(val message: String): LoginResult
+
+}
+
 // ivanova.as@student.mai.demo
 // 48551f405991d27f01b63787b055ea66fe90e5e699b536d1364c7a2c2b4d6490
 object MyApi {
@@ -65,17 +72,19 @@ object MyApi {
 
     }
 
-    suspend fun login(email: String, password: String) {
+    suspend fun login(email: String, password: String): LoginResult {
         try {
             val response = apiService.login(LoginBody(email, password))
             if (response.isSuccessful) {
                 val token = response.body()?.token
-                token?.let { getUserData(token) }
+                    ?: return LoginResult.IOError("Сервер не вернул токен")
+                getUserData(token)
+                return LoginResult.Success(token)
             } else {
-                Log.d("ERROR", "${response.code()}")
+                return LoginResult.Error(response.code())
             }
         } catch (e: IOException) {
-            Log.e("NETWORK_EXCEPTION", "ошибка сети", e)
+            return LoginResult.IOError(e.message ?: "интернет ошибка")
         }
 
     }
